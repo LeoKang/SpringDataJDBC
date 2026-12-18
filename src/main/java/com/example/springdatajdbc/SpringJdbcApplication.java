@@ -14,14 +14,24 @@ public class SpringJdbcApplication implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) throws Exception {
-        Member member = Member.builder()
-                .name("정혁")
-                .email("HyeokJung@hanbit.co.kr")
-                .age(10)
-                .build();
-        memberRepository.save(member);
+        // 115 page
+//        Member member = Member.builder()
+//                .name("정혁")
+//                .email("HyeokJung@hanbit.co.kr")
+//                .age(10)
+//                .build();
+//        memberRepository.save(member);
+//
+//        member.setAge(11);
+//        memberRepository.save(member);
 
-        member.setAge(11);
-        memberRepository.save(member);
+        // 116 page
+        // find all members
+        var members = memberRepository.findAll();
+        log.info("{}", members);
+
+        //find member by id
+        var member = memberRepository.findById(1L);
+        log.info("{}", member);
     }
 }
